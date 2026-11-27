@@ -172,7 +172,14 @@ Antes de usar `push` o `pull`, confirma que tienes permiso de acceso y que sabes
 
 **Actividad:** no ejecutes `push` sobre un repositorio ajeno sin autorización. Si tienes un remoto de práctica, publica tu rama; después ejecuta `git pull` y registra si había cambios nuevos. Si no tienes permisos, muestra la salida de `git remote -v` y explica por qué no puedes publicar.
 
-El repositorio remoto está configurado en origin, pero no tengo permisos de escritura sobre el repositorio de la clase , por lo que no puedo realizar un git push.
+Salida de `git remote -v`:
+
+```text
+origin  https://github.com/allx-16/basicGitOnDevContainer.git (fetch)
+origin  https://github.com/allx-16/basicGitOnDevContainer.git (push)
+```
+
+No tengo permisos de escritura sobre el repositorio original de la clase, así que trabajé sobre mi propio fork (`allx-16/basicGitOnDevContainer`), que es el remoto `origin`. Ahí sí publiqué la rama `main` con `git push -u origin main`. Después ejecuté `git pull` y Git respondió `Already up to date.`, porque no había cambios nuevos en el remoto.
 
 - [x] Revisé el remoto y las ramas disponibles.
 - [x] Intenté o realicé un `push` con autorización.
@@ -199,6 +206,16 @@ git diff > cambios-sin-commit.patch
 ```
 
 **Actividad:** genera `cambio.patch` a partir de dos commits y ábrelo como texto. Identifica las líneas que comienzan con `+` y `-` y explica qué representan.
+
+Explicación del parche (`git diff HEAD^ HEAD > cambio.patch`):
+
+- Las líneas `---` y `+++` indican el archivo en su versión anterior (`a/`) y en la nueva (`b/`).
+- Las líneas `@@ -x,y +x,y @@` señalan en qué renglones empieza el bloque modificado y cuántos renglones abarca antes y después.
+- Las líneas que empiezan con `-` son las que se eliminaron (existían en el commit anterior).
+- Las líneas que empiezan con `+` son las que se agregaron en el commit nuevo.
+- Las líneas sin signo son contexto: no cambiaron y solo ayudan a ubicar el cambio.
+
+Una línea modificada aparece como un `-` con el texto viejo seguido de un `+` con el texto nuevo.
 
 - [x] Generé un archivo `.patch` con `git diff`.
 - [x] Inspeccioné el parche y expliqué sus diferencias.
